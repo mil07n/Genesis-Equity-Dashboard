@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+/* ─── OLED Institutional Dark Design System ─── */
+:root {
+  /* Backgrounds */
+  --bg-base: #000000;
+  --bg-surface: #0a0a0a;
+  --bg-elevated: #111111;
+  --bg-hover: #161616;
+  --bg-active: #1a1a1a;
+
+  /* Borders */
+  --border: #1f1f1f;
+  --border-subtle: #141414;
+  --border-accent: #2a2a2a;
+
+  /* Accent Colors */
+  --accent-green: #00ff87;
+  --accent-green-dim: #00cc6a;
+  --accent-red: #ff3a5c;
+  --accent-red-dim: #cc2f4a;
+  --accent-amber: #f59e0b;
+  --accent-blue: #3b82f6;
+  --accent-blue-dim: #2563eb;
+  --accent-purple: #8b5cf6;
+
+  /* Text */
+  --text-primary: #f0f0f0;
+  --text-secondary: #a0a0a0;
+  --text-muted: #6b7280;
+  --text-dim: #3f3f3f;
+
+  /* Chart */
+  --chart-candle-up: #00ff87;
+  --chart-candle-down: #ff3a5c;
+  --chart-grid: #111111;
+  --chart-crosshair: #333333;
+
+  /* Spacing rhythm: 4px base */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Fonts */
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-body: "Inter", sans-serif;
+}
+
+/* ─── Global Reset ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100%;
+  background-color: var(--bg-base);
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--border-accent); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ─── Ticker Marquee ─── */
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-track {
+  animation: ticker-scroll 40s linear infinite;
+  display: flex;
+  width: max-content;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* ─── Chart container ─── */
+.chart-container {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+/* ─── Data cell mono ─── */
+.data-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+/* ─── Status colors ─── */
+.text-up { color: var(--accent-green); }
+.text-down { color: var(--accent-red); }
+.text-neutral { color: var(--accent-amber); }
+
+/* ─── Panel base ─── */
+.panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+/* ─── Fade-in entrance ─── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  animation: fade-up 0.3s ease forwards;
+}
+
+/* ─── Glow effects for accent elements ─── */
+.glow-green { box-shadow: 0 0 12px rgba(0, 255, 135, 0.15); }
+.glow-red { box-shadow: 0 0 12px rgba(255, 58, 92, 0.15); }
+
+/* ─── Tailwind layer overrides ─── */
+@layer base {
+  body {
+    @apply bg-black text-neutral-100;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-mono-data { font-family: var(--font-mono); }
+}
